@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* ── Theme tokens ── */
+@theme {
+  --color-gold-50:  #fefce8;
+  --color-gold-100: #fef9c3;
+  --color-gold-200: #fef08a;
+  --color-gold-300: #f5d76e;
+  --color-gold-400: #e8c340;
+  --color-gold-500: #D4AF37;
+  --color-gold-600: #b8941e;
+  --color-gold-700: #9a7a10;
+  --color-gold-800: #7c6110;
+  --color-gold-900: #5f4b10;
+
+  --color-dark-50:  #f8f8fc;
+  --color-dark-100: #f0f0f8;
+  --color-dark-200: #e0e0f0;
+  --color-dark-300: #c0c0d8;
+  --color-dark-400: #8080a8;
+  --color-dark-500: #404060;
+  --color-dark-600: #252535;
+  --color-dark-700: #1a1a28;
+  --color-dark-800: #12121e;
+  --color-dark-900: #0a0a14;
+  --color-dark-950: #050508;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-amharic: 'Noto Sans Ethiopic', sans-serif;
+
+  --animate-fade-in:    fadeIn 0.5s ease forwards;
+  --animate-fade-up:    fadeUp 0.6s ease forwards;
+  --animate-shimmer:    shimmer 2.5s linear infinite;
+  --animate-float:      float 5s ease-in-out infinite;
+  --animate-spin-slow:  spin 20s linear infinite;
+  --animate-pulse-gold: pulseGold 3s ease-in-out infinite;
+}
+
+/* ── Keyframes ── */
+@keyframes fadeIn  { from { opacity: 0 } to { opacity: 1 } }
+@keyframes fadeUp  { from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes float   { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes shimmer { 0% { background-position: 0% center } 100% { background-position: 200% center } }
+@keyframes pulseGold {
+  0%,100% { box-shadow: 0 0 16px rgba(212,175,55,0.25) }
+  50%     { box-shadow: 0 0 40px rgba(212,175,55,0.6) }
+}
+
+/* ── Base ── */
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { -webkit-tap-highlight-color: transparent; }
+  .font-amharic { font-family: var(--font-amharic); }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #D4AF37, #b8941e);
+    border-radius: 4px;
+  }
+
+  /* Print */
+  @media print {
+    body { background: white !important; color: black !important; }
+  }
+}
